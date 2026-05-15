@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#111111">
+
+    <!-- ================================================================
+         TOP HALF: Camera preview (live feed)
+         ================================================================ -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <!-- TextureView fills the frame; transform is set in Java to fix aspect ratio -->
+        <TextureView
+            android:id="@+id/textureView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Overlay label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="8dp"
+            android:text="PREVIEW"
+            android:textColor="#AAFFFFFF"
+            android:textSize="11sp"
+            android:background="#55000000"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp" />
+
+    </FrameLayout>
+
+    <!-- ================================================================
+         MIDDLE CONTROLS: status, slider, capture button
+         ================================================================ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E1E1E"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
+
+        <!-- Status text -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ready — tap Capture to begin"
+            android:textColor="#CCFFFFFF"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:paddingBottom="8dp" />
+
+        <!-- NLM Search Window slider row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NLM Window Size: "
+                android:textColor="#AAFFFFFF"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/windowSeekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="16"
+                android:progress="5"
+                android:layout_marginHorizontal="8dp" />
+
+            <!-- Live label: shows actual window size = 2*progress+3 -->
+            <TextView
+                android:id="@+id/windowLabel"
+                android:layout_width="32dp"
+                android:layout_height="wrap_content"
+                android:text="13"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:gravity="end" />
+
+        </LinearLayout>
+
+        <!-- Capture button -->
+        <Button
+            android:id="@+id/captureBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="⬤  Capture &amp; Process"
+            android:textSize="14sp"
+            android:backgroundTint="#2979FF"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- ================================================================
+         BOTTOM HALF: Result view with before/after toggle
+         ================================================================ -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <!-- Result ImageView — shows processed or original depending on toggle -->
+        <ImageView
+            android:id="@+id/resultView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true" />
+
+        <!-- Placeholder shown before first capture -->
+        <TextView
+            android:id="@+id/resultPlaceholder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Result will appear here after capture"
+            android:textColor="#44FFFFFF"
+            android:gravity="center"
+            android:textSize="14sp" />
+
+        <!-- Before/After toggle button — bottom-right corner -->
+        <Button
+            android:id="@+id/toggleBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:text="BEFORE"
+            android:textSize="11sp"
+            android:paddingHorizontal="12dp"
+            android:backgroundTint="#CC333333"
+            android:visibility="gone" />
+
+        <!-- Overlay label showing current view state -->
+        <TextView
+            android:id="@+id/resultLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="8dp"
+            android:text="PROCESSED"
+            android:textColor="#AAFFFFFF"
+            android:textSize="11sp"
+            android:background="#55000000"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</LinearLayout>

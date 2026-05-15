@@ -1,0 +1,26 @@
+# Local machine config — never commit these
+local.properties
+
+# Build outputs
+build/
+app/build/
+opencv/build/
+.gradle/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+*.hprof
+.DS_Store
+
+# Kotlin/Java
+*.class
+*.jar
+*.aar
+
+# Gradle cache
+gradle/wrapper/gradle-wrapper.jar
+
+# NDK intermediates
+.cxx/
+opencv/.cxx/
